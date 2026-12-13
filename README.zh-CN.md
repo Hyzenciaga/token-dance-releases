@@ -4,9 +4,9 @@
 
 Token Dance 从本机的会话记录中统计 Claude Code、OpenAI Codex、Qoder 等 AI 编程工具的 **Token 用量和预估费用**。在 Mac 菜单栏看今天用了多少，打开流向图就能追到具体项目、模型和缓存读写。
 
-![Token Dance 的 macOS 菜单栏面板，展示今日 Token 用量、预估费用、缓存读占比和活动热力图](images/token-dance-mac-zh-CN.jpg)
+![Token Dance 功能全景，展示 3D 热力图、项目和模型的 Token 流向、预估费用、成就、用量小票与月报年报](images/token-dance-overview-zh-CN.jpg)
 
-*这里是 Token Dance 的官方下载和更新仓库，仅提供 Apple Silicon 版本。截图展示 v0.0.1-alpha.2 界面，使用模拟数据。*
+*截图使用 v0.0.1-alpha.2 的示例数据。右下角的每月纪念币和 Claude Code、Codex 两套专属徽章为设计预告，尚未上线。*
 
 ## 怎么安装？
 

@@ -4,9 +4,9 @@
 
 Token Dance tracks **token usage and estimated costs** for Claude Code, OpenAI Codex, Qoder and other AI coding tools in the macOS menu bar. It reads local session logs. Open the flow chart to see which project used which model and how much input came from cache.
 
-![Token Dance for Apple Silicon Macs showing today's tokens, estimated cost, cache reads and activity heatmap](images/token-dance-mac-en.jpg)
+![Token Dance on macOS with a 3D heatmap, token flow by project and model, cost estimates, achievements, receipts and reports](images/token-dance-overview-en.jpg)
 
-*Official downloads and updates for Apple Silicon Macs. Screenshots show v0.0.1-alpha.2 with sample data.*
+*Screenshots use sample data from v0.0.1-alpha.2. The monthly coins and separate Claude Code and Codex badge collections are design previews and are not yet available.*
 
 ## Install on your Mac
 

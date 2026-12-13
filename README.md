@@ -1,2 +1,66 @@
-# token-dance-releases
-Official downloads and updates for Token Dance.
+# Token Dance — AI token usage tracker for macOS
+
+**[Download for Apple Silicon (.dmg)](https://github.com/Hyzenciaga/token-dance-releases/releases/latest/download/Token-Dance-macOS-arm64.dmg)** · [简体中文](README.zh-CN.md) · [Install with an AI assistant](INSTALL.md) · [Releases](https://github.com/Hyzenciaga/token-dance-releases/releases)
+
+Token Dance tracks **token usage and estimated costs** for Claude Code, OpenAI Codex, Qoder and other AI coding tools in the macOS menu bar. It reads local session logs. Open the flow chart to see which project used which model and how much input came from cache.
+
+![Token Dance for Apple Silicon Macs showing today's tokens, estimated cost, cache reads and activity heatmap](images/token-dance-mac-en.jpg)
+
+*Official downloads and updates for Apple Silicon Macs. Screenshots show v0.0.1-alpha.2 with sample data.*
+
+## Install on your Mac
+
+**With an AI assistant** — Send this to a coding assistant with terminal access on your Mac.
+
+> Please install and open Token Dance from https://github.com/Hyzenciaga/token-dance-releases using its INSTALL.md. Keep any existing installation. If macOS needs my confirmation, walk me through it.
+
+The [installer](install.sh) uses built-in tools on macOS 12 or later. It checks the download and puts the app in `~/Applications`. No Homebrew, Node.js or manual dragging required.
+
+**With Finder** — Open the [latest DMG](https://github.com/Hyzenciaga/token-dance-releases/releases/latest/download/Token-Dance-macOS-arm64.dmg), drag Token Dance into Applications and open it. Look for the menu bar icon at the top of the screen.
+
+**First launch** — The current alpha is not notarized by Apple. If macOS cannot verify the developer, read the [first-launch guide](INSTALL.md#first-launch) before deciding whether to open it. To check for updates, open **Settings → Check for updates**. In alpha.1, look under **More**.
+
+## Where did my tokens go?
+
+Open **Flow** to follow a path on the Sankey diagram from a coding tool to a project, model and token type. Select a project to isolate it, or hover over a connection to see its contribution.
+
+![Token flow diagram linking Codex, Antigravity and Claude Code to projects, models, cached input, uncached input and output](images/token-flow-en.jpg)
+
+In this example, cache reads account for **81.1% of all tokens** but **83.7% of eligible input**. The two percentages use different totals. The cache read rate divides cached reads by cached reads plus uncached input. It excludes output and cache writes.
+
+| Question | Where to look |
+| --- | --- |
+| Which project cost the most this month? | Open **Details**, select the month and compare projects by estimated cost. |
+| Which models did I use on a busy day? | Pick a day in the 2D or 3D activity heatmap, then view the model breakdown. |
+| How often did an agent call a tool? | Filter by app or project, then inspect tool calls, MCP servers, skills and subagent activity where recorded. |
+
+## Usage receipts and AI reports
+
+Save a receipt for today, this week, this month or all time. Monthly and yearly reports show your most-used models, peak day, cache reads and activity streaks.
+
+![Token Dance daily receipt with cost per model, annual model mix and yearly AI usage report](images/usage-receipt-en.jpg)
+
+<details>
+<summary>View all six annual report cards</summary>
+
+![Annual AI usage, model mix, peak day, prompt cache reads, activity streaks and yearly totals](images/report-cards-en.jpg)
+
+</details>
+
+## Frequently asked questions
+
+### Which coding tools can I track?
+
+Token Dance reads local records from **Claude Code, OpenAI Codex, Google Antigravity, Qoder Desktop, Gemini CLI, OpenCode, WorkBuddy, Kimi and DeepSeek Harness**. Available metrics depend on what each tool records. An app can report token totals without recording individual tool calls.
+
+### Do I need an API key?
+
+Local usage tracking needs no provider API key. If the panel is empty, run a session in a supported tool on this Mac, check **Sources** and confirm the selected date range. On-demand update checks contact GitHub.
+
+### Is the estimated cost my subscription bill?
+
+Token Dance multiplies logged usage by available model prices. Your invoice, plan allowance and remaining quota come from the provider. A high token count can include a large share of lower-priced cached input.
+
+### What should I share in a bug report?
+
+[Open an issue](https://github.com/Hyzenciaga/token-dance-releases/issues/new) with the app version, macOS version, affected tool and steps to reproduce. Remove private paths, project names and credentials from screenshots. Keep raw session logs private.

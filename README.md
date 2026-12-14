@@ -1,5 +1,10 @@
 # Token Dance — AI token usage tracker for macOS
 
+[![Latest release](https://img.shields.io/github/v/release/Hyzenciaga/token-dance-releases?display_name=tag&label=release&logo=github&color=7254df)](https://github.com/Hyzenciaga/token-dance-releases/releases/latest "Latest macOS release")
+[![Total DMG downloads](https://img.shields.io/github/downloads/Hyzenciaga/token-dance-releases/Token-Dance-macOS-arm64.dmg?displayAssetName=false&label=DMG%20downloads&color=13856f)](https://github.com/Hyzenciaga/token-dance-releases/releases "DMG downloads across all releases, excluding updater files")
+![Estimated README views](https://hits.sh/github.com/Hyzenciaga/token-dance-releases.svg?style=flat&label=README%20hits&color=347bc5 "Badge requests across both languages, not unique visitors")
+[![GitHub stars](https://img.shields.io/github/stars/Hyzenciaga/token-dance-releases?label=stars&color=d1952b&style=flat)](https://github.com/Hyzenciaga/token-dance-releases/stargazers "GitHub stargazers")
+
 **[Download for Apple Silicon (.dmg)](https://github.com/Hyzenciaga/token-dance-releases/releases/latest/download/Token-Dance-macOS-arm64.dmg)** · [简体中文](README.zh-CN.md) · [Install with an AI assistant](INSTALL.md) · [Releases](https://github.com/Hyzenciaga/token-dance-releases/releases)
 
 Token Dance tracks **token usage and estimated costs** for Claude Code, OpenAI Codex, Qoder and other AI coding tools in the macOS menu bar. It reads local session logs. Open the flow chart to see which project used which model and how much input came from cache.

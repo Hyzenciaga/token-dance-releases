@@ -1,5 +1,10 @@
 # Token Dance · Mac 菜单栏 AI 编程用量统计
 
+[![最新版本](https://img.shields.io/github/v/release/Hyzenciaga/token-dance-releases?display_name=tag&label=release&logo=github&color=7254df)](https://github.com/Hyzenciaga/token-dance-releases/releases/latest "最新 macOS 版本")
+[![DMG 累计下载次数](https://img.shields.io/github/downloads/Hyzenciaga/token-dance-releases/Token-Dance-macOS-arm64.dmg?displayAssetName=false&label=DMG%20downloads&color=13856f)](https://github.com/Hyzenciaga/token-dance-releases/releases "所有版本的 DMG 下载次数，不含更新文件")
+![README 访问量估算](https://hits.sh/github.com/Hyzenciaga/token-dance-releases.svg?style=flat&label=README%20hits&color=347bc5 "中英文共用，按徽章请求次数估算，非独立访客数")
+[![GitHub 星标数](https://img.shields.io/github/stars/Hyzenciaga/token-dance-releases?label=stars&color=d1952b&style=flat)](https://github.com/Hyzenciaga/token-dance-releases/stargazers "在 GitHub 上标星的用户")
+
 **[下载 Apple Silicon 安装包（DMG）](https://github.com/Hyzenciaga/token-dance-releases/releases/latest/download/Token-Dance-macOS-arm64.dmg)** · [English](README.md) · [让 AI 帮你安装](INSTALL.zh-CN.md) · [版本记录](https://github.com/Hyzenciaga/token-dance-releases/releases)
 
 Token Dance 从本机的会话记录中统计 Claude Code、OpenAI Codex、Qoder 等 AI 编程工具的 **Token 用量和预估费用**。在 Mac 菜单栏看今天用了多少，打开流向图就能追到具体项目、模型和缓存读写。

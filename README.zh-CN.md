@@ -9,9 +9,9 @@
 
 Token Dance 从本机的会话记录中统计 Claude Code、OpenAI Codex、Qoder 等 AI 编程工具的 **Token 用量和预估费用**。在 Mac 菜单栏看今天用了多少，打开流向图就能追到具体项目、模型和缓存读写。
 
-![Token Dance 功能全景，展示 3D 热力图、项目和模型的 Token 流向、预估费用、成就、用量小票与月报年报](images/token-dance-overview-zh-CN.jpg)
+![Token Dance 开发版全景，展示活力环、项目心流、Token 流向、模型费用、用量勋章、小票和报告](images/token-dance-overview-zh-CN.jpg)
 
-*截图使用 v0.0.1-alpha.2 的示例数据。右下角的每月纪念币和 Claude Code、Codex 两套专属徽章为设计预告，尚未上线。*
+*截图来自开发版，使用模拟数据，界面可能与[当前下载版](https://github.com/Hyzenciaga/token-dance-releases/releases/latest)不同。每月纪念币和两套工具专属徽章仍为概念设计。*
 
 ## 怎么安装？
 
@@ -29,9 +29,9 @@ Token Dance 从本机的会话记录中统计 Claude Code、OpenAI Codex、Qoder
 
 打开「流向」，沿桑基图从左到右查看软件、项目、模型、输入与输出。点击某个项目，可以单独看它用了哪些模型。把鼠标停在连线上，可以查看这条路径的用量。
 
-![从 Codex、Antigravity 和 Claude Code 到项目与模型的 Token 流向图，右侧分列缓存读取、非缓存输入和输出](images/token-flow-zh-CN.jpg)
+![左侧为本月各软件、项目与模型的 Token 流向和缓存读写，右侧为今日活力环与项目心流](images/token-flow-zh-CN.jpg)
 
-**为什么图里同时有 81.1% 和 83.7%？** 图中 468.3M 缓存读取占全部 577.7M Token 的 81.1%。顶部的「缓存读占比」只看缓存读取和非缓存输入，因此是 468.3 ÷（468.3 + 91.4）≈ 83.7%，不计输出和缓存写入。
+**为什么左图同时有 86.5% 和 88.2%？** 本月缓存读取占全部 Token 的 86.5%。顶部的「缓存读占比」只计算缓存读取和非缓存输入，因此是 171.0 ÷（171.0 + 22.9）≈ 88.2%，不计输出和缓存写入。右侧「今日」面板只统计当天。
 
 | 想知道什么 | 在哪里看 |
 | --- | --- |

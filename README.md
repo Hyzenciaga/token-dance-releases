@@ -9,9 +9,9 @@
 
 Token Dance tracks **token usage and estimated costs** for Claude Code, OpenAI Codex, Qoder and other AI coding tools in the macOS menu bar. It reads local session logs. Open the flow chart to see which project used which model and how much input came from cache.
 
-![Token Dance on macOS with a 3D heatmap, token flow by project and model, cost estimates, achievements, receipts and reports](images/token-dance-overview-en.jpg)
+![Token Dance development preview with activity rings, project timelines, token flow, model costs, medals and shareable reports](images/token-dance-overview-en.jpg)
 
-*Screenshots use sample data from v0.0.1-alpha.2. The monthly coins and separate Claude Code and Codex badge collections are design previews and are not yet available.*
+*These screenshots show a development build with sample data. The [latest public release](https://github.com/Hyzenciaga/token-dance-releases/releases/latest) may look different. Monthly coins and the two app-specific badge collections are concepts.*
 
 ## Install on your Mac
 
@@ -29,9 +29,9 @@ The [installer](install.sh) uses built-in tools on macOS 12 or later. It checks 
 
 Open **Flow** to follow a path on the Sankey diagram from a coding tool to a project, model and token type. Select a project to isolate it, or hover over a connection to see its contribution.
 
-![Token flow diagram linking Codex, Antigravity and Claude Code to projects, models, cached input, uncached input and output](images/token-flow-en.jpg)
+![Monthly token flow by tool, project and model alongside the Today panel with activity rings and project timelines](images/token-flow-en.jpg)
 
-In this example, cache reads account for **81.1% of all tokens** but **83.7% of eligible input**. The two percentages use different totals. The cache read rate divides cached reads by cached reads plus uncached input. It excludes output and cache writes.
+In the monthly flow chart, cache reads make up **86.5% of all tokens**. The **88.2% cache read rate** uses a smaller total. It divides cache reads by the sum of cache reads and uncached input, excluding output and cache writes. The Today panel on the right covers a single day.
 
 | Question | Where to look |
 | --- | --- |

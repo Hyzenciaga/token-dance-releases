@@ -9,7 +9,7 @@
 
 Token Dance tracks **token usage and estimated costs** for Claude Code, OpenAI Codex, Qoder and other AI coding tools in the macOS menu bar. It reads local session logs. Open the flow chart to see which project used which model and how much input came from cache.
 
-![Token Dance development preview with activity rings, project timelines, token flow, model costs, medals and shareable reports](images/token-dance-overview-en.jpg)
+![Token Dance development preview with daily usage, project flow, model costs, interactive medals, AI profiles, receipts and reports](images/token-dance-overview-en.jpg)
 
 *These screenshots show a development build with sample data. The [latest public release](https://github.com/Hyzenciaga/token-dance-releases/releases/latest) may look different. Monthly coins and the two app-specific badge collections are concepts.*
 
@@ -31,13 +31,36 @@ Open **Flow** to follow a path on the Sankey diagram from a coding tool to a pro
 
 ![Monthly token flow by tool, project and model alongside the Today panel with activity rings and project timelines](images/token-flow-en.jpg)
 
-In the monthly flow chart, cache reads make up **86.5% of all tokens**. The **88.2% cache read rate** uses a smaller total. It divides cache reads by the sum of cache reads and uncached input, excluding output and cache writes. The Today panel on the right covers a single day.
+**Where does 87.7% come from?** The monthly chart shows 174.4M cache reads and 24.4M uncached input tokens. Dividing 174.4 by (174.4 + 24.4) gives a cache read rate of about 87.7%. Click **Cache read rate** to see the formula for your selection. If Qoder reports cache writes separately, they also count toward the denominator. The Today panel on the right covers one day.
 
 | Question | Where to look |
 | --- | --- |
 | Which project cost the most this month? | Open **Details**, select the month and compare projects by estimated cost. |
 | Which models did I use on a busy day? | Pick a day in the 2D or 3D activity heatmap, then view the model breakdown. |
 | How often did an agent call a tool? | Filter by app or project, then inspect tool calls, MCP servers, skills and subagent activity where recorded. |
+
+<details>
+<summary>How can I hide project names before sharing a screenshot?</summary>
+
+Click the eye in the upper-right corner of Flow to blur project names. Apps, models and token counts stay visible. Drag the left or bottom edge to resize the chart.
+
+![Project privacy in Flow blurs project names while keeping model names and usage visible](images/project-privacy-en.jpg)
+
+</details>
+
+## When did I first reach a milestone?
+
+Open **Awards** to explore **79 stages across five series** covering lifetime tokens, peak daily usage, active streaks, model makers and cache reads. Drag a medal to rotate it or press Space to flip it over. The back of *Sea of Clouds*, for example, shows the first day you used 100 million tokens.
+
+![Token Dance rank and five medal series alongside the front and dated back of Sea of Clouds](images/milestones-en.jpg)
+
+On your Mac, open **Settings → Achievements & goals** to set a monthly token goal and opt into macOS notifications for new medals and goals. Importing your history for the first time is silent.
+
+## How do you work with AI?
+
+Do you ask AI for several options or explore one idea in depth? Answer **20 questions** in **Profile** to see how you approach ideas, what feedback you prefer and who starts and finishes the work. WIND, *The Sampler*, likes AI to suggest several starting points and prefers to write the final version. You can also browse all 16 profiles without taking the quiz.
+
+![AI collaboration quiz, a sample WIND result and the directory of 16 profiles](images/ai-profile-en.jpg)
 
 ## Usage receipts and AI reports
 

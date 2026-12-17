@@ -9,9 +9,9 @@
 
 Token Dance 从本机的会话记录中统计 Claude Code、OpenAI Codex、Qoder 等 AI 编程工具的 **Token 用量和预估费用**。在 Mac 菜单栏看今天用了多少，打开流向图就能追到具体项目、模型和缓存读写。
 
-![Token Dance 开发版全景，展示今日用量、项目心流、模型费用、互动勋章、AI 协作画像、小票与报告](images/token-dance-overview-zh-CN.jpg)
+![Token Dance 功能全景，展示今日用量、项目心流、模型费用、互动勋章、AI 协作画像、小票与报告](images/token-dance-overview-zh-CN.jpg)
 
-*截图来自开发版，使用模拟数据，界面可能与[当前下载版](https://github.com/Hyzenciaga/token-dance-releases/releases/latest)不同。每月纪念币和两套工具专属徽章仍为概念设计。*
+*截图使用示例数据。每月纪念币和两套工具专属徽章仍为概念设计。*
 
 ## 怎么安装？
 
@@ -23,7 +23,19 @@ Token Dance 从本机的会话记录中统计 Claude Code、OpenAI Codex、Qoder
 
 **自己安装**。打开[最新版 DMG](https://github.com/Hyzenciaga/token-dance-releases/releases/latest/download/Token-Dance-macOS-arm64.dmg)，把 Token Dance 拖入「应用程序」并启动。点击屏幕顶部菜单栏的图标即可查看用量。
 
-**第一次打开**。当前测试版尚未通过 Apple 公证。如果 macOS 提示无法验证开发者，请先阅读[首次打开指南](INSTALL.zh-CN.md#首次打开)，再决定是否继续。手动更新请打开「设置 → 检查更新」。如果你还在使用 alpha.1，请从「更多」进入。
+**第一次打开**。当前测试版尚未通过 Apple 公证。如果 macOS 提示无法验证开发者，请先阅读[首次打开指南](INSTALL.zh-CN.md#首次打开)，再决定是否继续。
+
+**从 alpha.5 升级**。请先在「设置 → 检查更新」手动检查一次，或下载[最新版 DMG](https://github.com/Hyzenciaga/token-dance-releases/releases/latest/download/Token-Dance-macOS-arm64.dmg)。alpha.1 的检查入口在「更多」中。
+
+## 菜单栏图标变了，是什么意思？
+
+平时显示星标，首次导入历史记录时显示叠章，解锁新成就时显示奖章。橙色箭头代表有新版本。如果同时有未读成就，箭头会叠在奖章右上角。
+
+![Token Dance 菜单栏的四种状态、同时显示奖章和更新箭头的示例、面板顶栏版本号及通用和通知设置。alpha.7 仅用于演示](images/menu-bar-zh-CN.jpg)
+
+- **更新应用**　从 alpha.6 起，默认每 6 小时检查一次。休眠期间错过的检查会在唤醒后补上。点面板顶栏的版本号，确认「下载并安装」，再选择何时重启。可在「设置 → 通用」关闭自动检查。
+- **找不到图标**　菜单栏太挤时，用 Spotlight 或访达重新打开 Token Dance 就能唤出面板。也可以在「设置 → 通用」开启「在程序坞显示 Token Dance」。
+- **接收提醒**　在「设置 → 通知与目标」开启 macOS 通知，发现新版和安装完成时都能收到提醒。通知音效可单独关闭。
 
 ## 哪个项目用掉了最多 Token？
 
@@ -54,7 +66,7 @@ Token Dance 从本机的会话记录中统计 Claude Code、OpenAI Codex、Qoder
 
 ![Token Dance 成就等级、五个系列的勋章，以及云海勋章正反面和首次达成日期](images/milestones-zh-CN.jpg)
 
-在 Mac 上打开「设置 → 成就与目标」，可以设置月度 Token 目标，选择是否在解锁勋章或达成目标时收到 macOS 通知。首次导入历史记录时不会发送通知。
+在「设置 → 通知与目标」中，还可以设置月度 Token 目标。开启通知后，解锁新勋章或达成目标时会收到提醒。首次导入历史勋章时不会发送通知。
 
 ## 你习惯怎么和 AI 分工？
 
@@ -83,7 +95,7 @@ Token Dance 支持读取 **Claude Code、OpenAI Codex、Google Antigravity、Qod
 
 ### 需要填写 API Key 吗？为什么看不到数据？
 
-统计本地用量无需填写模型 API Key。先确认这台 Mac 上有受支持的会话记录，再检查对应「数据源」是否开启、所选日期是否包含该会话。手动检查更新时，应用会访问 GitHub。
+统计本地用量无需填写模型 API Key。先确认这台 Mac 上有受支持的会话记录，再检查对应「数据源」是否开启、所选日期是否包含该会话。自动和手动检查更新都会访问 GitHub 公仓。
 
 ### 预估费用等于实际扣费吗？
 

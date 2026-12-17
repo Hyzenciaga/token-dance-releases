@@ -9,9 +9,9 @@
 
 Token Dance tracks **token usage and estimated costs** for Claude Code, OpenAI Codex, Qoder and other AI coding tools in the macOS menu bar. It reads local session logs. Open the flow chart to see which project used which model and how much input came from cache.
 
-![Token Dance development preview with daily usage, project flow, model costs, interactive medals, AI profiles, receipts and reports](images/token-dance-overview-en.jpg)
+![Token Dance overview with daily usage, project flow, model costs, interactive medals, AI profiles, receipts and reports](images/token-dance-overview-en.jpg)
 
-*These screenshots show a development build with sample data. The [latest public release](https://github.com/Hyzenciaga/token-dance-releases/releases/latest) may look different. Monthly coins and the two app-specific badge collections are concepts.*
+*Screenshots use sample data. Monthly coins and the two app-specific badge collections are concepts.*
 
 ## Install on your Mac
 
@@ -23,7 +23,19 @@ The [installer](install.sh) uses built-in tools on macOS 12 or later. It checks 
 
 **With Finder** — Open the [latest DMG](https://github.com/Hyzenciaga/token-dance-releases/releases/latest/download/Token-Dance-macOS-arm64.dmg), drag Token Dance into Applications and open it. Look for the menu bar icon at the top of the screen.
 
-**First launch** — The current alpha is not notarized by Apple. If macOS cannot verify the developer, read the [first-launch guide](INSTALL.md#first-launch) before deciding whether to open it. To check for updates, open **Settings → Check for updates**. In alpha.1, look under **More**.
+**First launch** — The current alpha is not notarized by Apple. If macOS cannot verify the developer, read the [first-launch guide](INSTALL.md#first-launch) before deciding whether to open it.
+
+**Upgrading from alpha.5?** Run **Settings → Check for updates** once or download the [latest DMG](https://github.com/Hyzenciaga/token-dance-releases/releases/latest/download/Token-Dance-macOS-arm64.dmg). In alpha.1, look under **More**.
+
+## What do the menu bar icons mean?
+
+The star is the everyday icon. Stacked medals appear on first import, and a single medal marks a new achievement. An orange arrow signals an available update. If a medal is still unread, the arrow appears in its upper-right corner.
+
+![Four Token Dance menu bar states, an unread medal with an update arrow, the version button, and settings. The alpha.7 update is simulated](images/menu-bar-en.jpg)
+
+- **Update the app.** Starting with alpha.6, Token Dance checks every six hours by default and catches up after sleep. Click the version at the top of the panel, confirm **Download & Install**, then choose when to restart. You can turn off automatic checks in **Settings → General**.
+- **Find a hidden icon.** If the menu bar is crowded, reopen Token Dance from Spotlight or Finder to bring up the panel. You can also enable **Show Token Dance in the Dock** under **Settings → General**.
+- **Get notified.** Enable macOS notifications in **Settings → Notifications & goals** for alerts when an update is available and when installation finishes. You can mute notification sounds separately.
 
 ## Where did my tokens go?
 
@@ -54,7 +66,7 @@ Open **Awards** to explore **79 stages across five series** covering lifetime to
 
 ![Token Dance rank and five medal series alongside the front and dated back of Sea of Clouds](images/milestones-en.jpg)
 
-On your Mac, open **Settings → Achievements & goals** to set a monthly token goal and opt into macOS notifications for new medals and goals. Importing your history for the first time is silent.
+You can also set a monthly token goal in **Settings → Notifications & goals**. With notifications enabled, you’ll get an alert when you earn a new medal or reach your goal. The initial import is silent.
 
 ## How do you work with AI?
 
@@ -83,7 +95,7 @@ Token Dance reads local records from **Claude Code, OpenAI Codex, Google Antigra
 
 ### Do I need an API key?
 
-Local usage tracking needs no provider API key. If the panel is empty, run a session in a supported tool on this Mac, check **Sources** and confirm the selected date range. On-demand update checks contact GitHub.
+Local usage tracking needs no provider API key. If the panel is empty, run a session in a supported tool on this Mac, check **Sources** and confirm the selected date range. Both automatic and manual update checks contact the public GitHub repository.
 
 ### Is the estimated cost my subscription bill?
 

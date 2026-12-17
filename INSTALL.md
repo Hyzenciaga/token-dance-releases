@@ -6,7 +6,7 @@ For AI assistants with terminal access, proceed only when the user asks to insta
 
 ## Install without dragging a DMG
 
-1. Confirm the Mac has Apple silicon and macOS 12 or later. If `/Applications/Token Dance.app` or `~/Applications/Token Dance.app` exists, keep the existing copy and offer **Settings → Check for updates** (under **More** in alpha.1).
+1. Confirm the Mac has Apple silicon and macOS 12 or later. If `/Applications/Token Dance.app` or `~/Applications/Token Dance.app` exists, keep the existing copy and offer **Settings → Check for updates** (under **More** in alpha.1). On alpha.5, check manually once or download the [latest DMG](https://github.com/Hyzenciaga/token-dance-releases/releases/latest/download/Token-Dance-macOS-arm64.dmg).
 2. Download the [installer](install.sh) from the official public repository and review it before running it. Use the signed-in account. No sudo, GitHub login, Homebrew or Node.js is needed.
 
 ```bash
@@ -34,6 +34,7 @@ open "$HOME/Applications/Token Dance.app"
 The command requests a launch. Confirm the result by checking the menu bar. Guide the user one step at a time, based on the exact dialog they see.
 
 - **Menu bar icon or token count** — Click it to open today's panel. A separate window may never appear.
+- **Running but hidden in a crowded menu bar** — On alpha.6 or later, reopen Token Dance in Spotlight or Finder to show the panel. The user can also enable **Show Token Dance in the Dock** in **Settings → General**.
 - **Internet download confirmation** — Check the app name and source. The user can choose **Open** if they trust the download.
 - **Unidentified developer or Apple cannot check for malicious software** — Explain that macOS blocked the launch. If verification passed and the user trusts the source and wants to proceed, follow the steps below.
 - **Damage, malware, a warning that the app will harm the Mac, or failed verification** — Stop. Preserve the error and check the download source. On managed Macs, respect the organization's policy and contact the administrator if needed.

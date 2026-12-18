@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>纸上风 · Token Dance</title>
+  <meta name="description" content="Token Dance 互动短片集。《纸上风》《星星会游泳吗？》正在放映，《余像》制作中。">
+  <meta name="theme-color" content="#f4efe3">
+  <meta property="og:title" content="Token Dance · 短片集">
+  <meta property="og:image" content="https://hyzenciaga.github.io/token-dance-releases/films/assets/paper.jpg">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/paper.svg">
+  <link rel="preload" href="../fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="film.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <main id="film" data-film="paper" data-mode="cover" aria-label="Token Dance">
+    <div id="screen" aria-hidden="true">
+      <img id="poster" alt="" draggable="false">
+      <video id="movie" playsinline preload="metadata" disablepictureinpicture disableremoteplayback></video>
+      <canvas id="tide"></canvas>
+      <canvas id="page"></canvas>
+      <canvas id="poem"></canvas>
+      <div id="veil"></div>
+    </div>
+
+    <button id="surface" aria-label="播放纸上风" aria-describedby="hint">
+      <span id="invitation">
+        <span class="gesture" aria-hidden="true">
+          <svg class="paper" viewBox="0 0 32 44" fill="none">
+            <path d="M16 36V8m-6 6 6-6 6 6"/>
+          </svg>
+          <svg class="glass" viewBox="0 0 48 34" fill="none">
+            <path d="M6 17h36l-6-6m6 6-6 6"/>
+          </svg>
+          <svg class="sea" viewBox="0 0 56 36" fill="none">
+            <ellipse cx="28" cy="23" rx="20" ry="6.5"/><ellipse cx="28" cy="23" rx="10.5" ry="3"/>
+            <path d="M28 5v8"/>
+          </svg>
+        </span>
+        <span id="hint">轻触，或向上托起纸鹤</span>
+      </span>
+      <span id="resume" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3 21 12 6 21Z"/></svg><span>继续</span></span>
+      <span id="holdHint" aria-hidden="true">播放时按住画面可放慢</span>
+    </button>
+
+    <header id="top">
+      <button id="home" title="回到片头" aria-label="回到片头"><img src="../media/mark.png" alt=""></button>
+      <nav aria-label="短片设置">
+        <button id="collection" aria-controls="library" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 4h8v7H3zm10 0h8v7h-8zM3 13h8v7H3zm10 0h8v7h-8z"/></svg>
+          <span>短片集</span>
+        </button>
+        <button id="sound" title="静音" aria-pressed="true" aria-label="静音">
+          <span aria-hidden="true" class="meter"><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <button id="language" lang="en" title="English" aria-label="English">EN</button>
+        <button id="full" title="全屏" aria-label="全屏">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+            <path d="M3 9V4h6M15 4h6v5M21 15v5h-6M9 20H3v-5"/>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <h1 id="signature"><span class="local">纸上风</span><i lang="en">Paper Wind</i></h1>
+    <div id="end" hidden>
+      <button id="again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg><span>重看</span></button>
+      <button id="next"><span>下一部</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></button>
+    </div>
+    <div id="notice" aria-live="polite" role="status"></div>
+    <noscript>打开短片需要启用 JavaScript。也可直接观看 <a href="assets/paper.mp4">纸上风</a> 和 <a href="assets/tide.mp4">星星会游泳吗？</a>。</noscript>
+  </main>
+  <dialog id="library" aria-labelledby="libraryTitle">
+    <div id="selection">
+      <div class="head">
+        <div id="libraryTitle">短片集</div>
+        <button id="close" title="关闭" aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+        </button>
+      </div>
+      <div class="reels"></div>
+    </div>
+  </dialog>
+</body>
+</html>

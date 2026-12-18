@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Token Dance — The rhythm of your AI</title>
+  <meta name="description" content="Track AI coding tokens and estimated costs in your Mac menu bar. Follow each project, flip medals and replay a day of coding as music.">
+  <meta name="theme-color" content="#faf9f6">
+  <meta property="og:title" content="Token Dance — The rhythm of your AI">
+  <meta property="og:description" content="A local AI usage tracker for your Mac menu bar. Play a sample day, explore token flow and turn over a milestone.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://hyzenciaga.github.io/token-dance-releases/app/images/token-dance-mac-en.jpg">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="site/media/favicon.svg">
+  <link rel="preload" href="site/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="site/media/tape-a.webp" as="image">
+  <link rel="stylesheet" href="site/style.css?v=3">
+  <link rel="stylesheet" href="site/artworks.css?v=2">
+  <link rel="stylesheet" href="site/tour.css?v=2">
+  <script type="module" src="site/main.js?v=3"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#features" data-zh="跳到产品预览">Skip to features</a>
+  <div class="intro">
+    <header class="shell">
+      <a href="#top" class="brand"><span class="mark"></span>Token Dance</a>
+      <nav id="navigation" aria-label="Navigation">
+        <a href="#features" data-zh="功能预览">Features</a>
+        <a href="#medals" data-zh="勋章馆">Medals</a>
+        <a href="#stories" data-zh="故事卡">Stories</a>
+        <a href="#faq" data-zh="常见问题">FAQ</a>
+      </nav>
+      <div class="actions">
+        <button id="language" aria-label="切换到中文"><svg class="icon"><use href="site/media/icons.svg?v=2#GlobeSimple"/></svg><span data-zh="EN">中文</span></button>
+        <a class="github" href="https://github.com/Hyzenciaga/token-dance-releases" target="_blank" rel="noopener">
+          <svg class="icon"><use href="site/media/icons.svg?v=2#GithubLogo"/></svg><span>GitHub</span>
+          <svg class="icon"><use href="site/media/icons.svg?v=2#ArrowUpRight"/></svg>
+        </a>
+        <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu">
+          <svg class="icon"><use href="site/media/icons.svg?v=2#List"/></svg>
+        </button>
+      </div>
+    </header>
+    <section class="hero shell" aria-labelledby="tagline">
+      <div class="hero-text">
+        <div class="edition">
+          <svg class="icon"><use href="site/media/icons.svg?v=2#Waveform"/></svg>
+          <span data-zh="Mac 菜单栏 AI 用量统计">AI usage tracker for macOS</span>
+        </div>
+        <h1 id="tagline" lang="en">The <i>rhythm</i><br>of your AI<span>.</span></h1>
+        <p class="lead" data-zh="随时查看 AI 编程的 Token 用量和预估费用。&#10;追踪每个项目的消耗，收集你的里程碑勋章。">Track tokens and estimated costs in your Mac menu bar. See where they go and collect medals along the way.</p>
+        <div class="buttons">
+          <a class="button primary" href="https://github.com/Hyzenciaga/token-dance-releases/releases/latest/download/Token-Dance-macOS-arm64.dmg">
+            <svg class="icon"><use href="site/media/icons.svg?v=2#AppleLogo"/></svg>
+            <span data-zh="下载 macOS 版">Download for Mac</span>
+          </a>
+          <button class="button secondary" data-install>
+            <svg class="icon"><use href="site/media/icons.svg?v=2#Sparkle"/></svg>
+            <span data-zh="让 AI 帮我安装">Install with AI</span>
+          </button>
+        </div>
+        <div class="requirements">
+          <span>Apple Silicon</span><span>macOS 12+</span><a href="https://github.com/Hyzenciaga/token-dance-releases/releases/latest" target="_blank" rel="noopener">v0.0.1-alpha.6</a>
+        </div>
+      </div>
+
+      <section class="deck" aria-label="Token Dance Mixtape" data-side="a">
+        <div class="art">
+          <div class="floating" aria-hidden="true">
+            <svg class="icon note-pair"><use href="site/media/icons.svg?v=2#MusicNotes"/></svg>
+            <svg class="icon note"><use href="site/media/icons.svg?v=2#MusicNote"/></svg>
+            <svg class="icon glint"><use href="site/media/icons.svg?v=2#Sparkle"/></svg>
+            <svg class="icon glint small"><use href="site/media/icons.svg?v=2#StarFour"/></svg>
+          </div>
+          <button class="cassette" id="tape" aria-label="Play the mixtape">
+            <img class="cover" width="1536" height="1024" fetchpriority="high" src="site/media/tape-a.webp" draggable="false" alt="">
+            <span class="reels" aria-hidden="true">
+              <img width="1536" height="1024" src="site/media/tape-a.webp" draggable="false" alt="">
+              <img width="1536" height="1024" src="site/media/tape-a.webp" draggable="false" alt="">
+            </span>
+          </button>
+        </div>
+        <div class="transport">
+          <span id="lyric" lang="en"></span>
+          <div class="play-hint" aria-hidden="true">Play me! <svg class="icon"><use href="site/media/icons.svg?v=2#ArrowArcRight"/></svg></div>
+          <div class="controls">
+            <button id="previous" aria-label="Previous track"><svg class="icon"><use href="site/media/icons.svg?v=2#SkipBack"/></svg></button>
+            <button id="play" aria-label="Play"><svg class="icon"><use href="site/media/icons.svg?v=2#Play"/></svg></button>
+            <button id="next" aria-label="Next track"><svg class="icon"><use href="site/media/icons.svg?v=2#SkipForward"/></svg></button>
+          </div>
+          <div class="timeline">
+            <div class="trackline">
+              <button id="credits" aria-haspopup="dialog" aria-describedby="song">
+                <span id="song" lang="en" aria-live="polite" aria-atomic="true">01. Rhythm · Pop</span>
+                <svg class="icon"><use href="site/media/icons.svg?v=2#Info"/></svg>
+              </button>
+              <span class="timer"><span id="elapsed">0:00</span> / 0:24</span>
+            </div>
+            <div class="wave">
+              <div id="bars" aria-hidden="true"></div>
+              <input id="seek" type="range" min="0" max="24" step="0.1" value="0" aria-label="Seek through the day">
+              <output id="hour" for="seek" aria-hidden="true"></output>
+              <span id="audio-error" role="status"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="supported shell" aria-label="Supported apps">
+      <div class="rule"><span data-zh="支持 10+ 款 AI 编程工具">10+ AI coding tools</span></div>
+      <ul class="clients">
+        <li><img src="site/media/apps/claude.png" alt="">Claude Code</li>
+        <li><img src="site/media/apps/codex.svg" alt="">Codex</li>
+        <li><img src="site/media/apps/cursor.svg" alt="">Cursor<sup>*</sup></li>
+        <li><img src="site/media/apps/githubcopilot.svg" alt="">Copilot<sup>*</sup></li>
+        <li><img src="site/media/apps/antigravity.png" alt="">Antigravity</li>
+        <li><img src="site/media/apps/opencode.png" alt="">OpenCode</li>
+        <li><img src="site/media/apps/qoder.png" alt="">Qoder</li>
+        <li><img src="site/media/apps/workbuddy.png" alt="">WorkBuddy</li>
+        <li><img src="site/media/apps/kimi.png" alt="">Kimi</li>
+        <li><img src="site/media/apps/deepseek.png" alt="">DeepSeek</li>
+      </ul>
+      <span class="planned" data-zh="* Cursor 和 GitHub Copilot 计划接入">* Cursor and GitHub Copilot are planned.</span>
+    </section>
+  </div>
+
+  <main>
+    <div class="guide">
+      <div class="guide-inner shell">
+        <a href="#top" class="mini-brand"><span class="mark"></span>Token Dance</a>
+        <div id="chapters" role="navigation" aria-label="Product tour">
+          <a href="#features" data-zh="功能预览">Overview</a>
+          <a href="#medals" data-zh="勋章馆">Medals</a>
+          <a href="#stories" data-zh="故事卡">Stories</a>
+          <a href="#profile" data-zh="协作画像">AI profile</a>
+          <a href="#receipt" data-zh="小票">Receipt</a>
+          <a href="#reports" data-zh="报告">Reports</a>
+          <a href="#privacy" data-zh="隐私">Privacy</a>
+          <a href="#faq" data-zh="常见问题">FAQ</a>
+        </div>
+        <a class="tiny-download" href="https://github.com/Hyzenciaga/token-dance-releases/releases/latest/download/Token-Dance-macOS-arm64.dmg"><span data-zh="下载">Download</span></a>
+      </div>
+    </div>
+
+    <section id="features" class="tour-section shell" aria-labelledby="feature-title">
+      <div class="headline">
+        <div class="chapter"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#GitFork"/></svg><span data-zh="用量流向">Token flow</span></div>
+        <h2 id="feature-title" data-zh="Token 都用在哪了？">Where did the tokens go?</h2>
+        <p data-zh="点一个项目，看看它用了哪些工具和模型，又有多少输入命中了缓存。">Pick a project. Follow its tokens from your coding apps through the models they called and into the cache.</p>
+      </div>
+      <div class="flow-frame">
+        <div class="flow-bar">
+          <div class="flow-brand"><span class="mark"></span><span data-zh="用量流向">Token flow</span></div>
+          <div class="segmented" id="period" role="group">
+            <button data-zh="今天">Today</button><button data-zh="本周">Week</button><button data-zh="本月">Month</button>
+          </div>
+          <button class="blur-toggle round" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#Eye"/></svg></button>
+        </div>
+        <div class="flow-stats"></div>
+        <div class="flow-scroll" tabindex="0">
+          <div id="diagram"></div>
+        </div>
+        <div class="flow-foot"><span id="flow-hint" role="status"></span><button id="reset-flow"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#ArrowCounterClockwise"/></svg> <span data-zh="重置">Reset</span></button></div>
+      </div>
+      <div class="caption-line">
+        <span data-zh="交互预览 · 示例数据">Interactive preview · Sample data</span>
+        <button class="lens" data-view="flow" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#MagnifyingGlassPlus"/></svg><span data-zh="查看应用截图">View screenshot</span></button>
+      </div>
+      <div class="tour-detail">
+        <div class="detail-copy">
+          <div class="chapter"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#MagnifyingGlassPlus"/></svg><span data-zh="功能细节">Closer look</span></div>
+          <h2 data-zh="再看近一点。">A closer look.</h2>
+          <div id="detail-list"></div>
+        </div>
+        <button id="detail-shot" aria-haspopup="dialog">
+          <span class="crop"><img loading="lazy" alt="" id="detail-image"></span>
+          <span class="zoom"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#MagnifyingGlassPlus"/></svg></span>
+        </button>
+      </div>
+    </section>
+
+    <section id="medals" class="tour-section dark" aria-labelledby="award-title">
+      <div class="headline shell">
+        <div class="chapter"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#Medal"/></svg><span data-zh="勋章馆">Medal collection</span></div>
+        <h2 id="award-title" data-zh="每个第一次，都值得一枚勋章。">Every first deserves a medal.</h2>
+        <p data-zh="第一次用满百万 Token，第一次连续活跃一周。点开勋章，翻到背面，看看是哪一天。">Your first million tokens. A week without a break. Open a medal and turn it over to see the day it happened.</p>
+      </div>
+      <div class="showcase">
+        <div id="spotlights"></div>
+        <div class="shelf-tools">
+          <button id="prev-shelf" class="round" data-arrow="left" ><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#CaretLeft"/></svg></button>
+          <button class="pill" id="browse-medals" aria-expanded="false" aria-controls="cabinet"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#SquaresFour"/></svg><span data-zh="查看全部 79 枚勋章">Explore all 79 medals</span></button>
+          <button id="next-shelf" class="round" data-arrow="right" ><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#CaretRight"/></svg></button>
+        </div>
+      </div>
+      <div class="shell" id="cabinet" hidden>
+        <div id="series" role="group"></div>
+        <div id="all-medals"></div>
+      </div>
+      <div class="gallery-link"><button class="lens" data-view="milestones" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#MagnifyingGlassPlus"/></svg><span data-zh="查看成就页细节">See achievements in the app</span></button></div>
+    </section>
+
+    <section id="stories" class="tour-section" aria-labelledby="stories-title">
+      <div class="shell story-intro">
+        <div>
+          <div class="chapter"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#Stack"/></svg><span data-zh="故事卡片">Story cards</span></div>
+          <h2 id="stories-title" data-zh="把用量，换个说法。">19 ways to tell the story.</h2>
+          <p data-zh="如果把对话都印在纸上，能叠多高？预估费用能换多少杯冰美式？抽张卡，看看数字背后的故事。">A tower of printed pages? Hundreds of iced coffees? Deal a card to see a different side of your coding history.</p>
+        </div>
+        <button class="pill black" id="draw"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#DiceFive"/></svg><span data-zh="随机抽一张">Draw a card</span></button>
+      </div>
+      <div id="cards" class="card-rail" role="group"></div>
+      <div class="pager shell">
+        <div class="track-count"><b id="story-n">01</b> / 19</div>
+        <div id="story-dots"></div>
+        <button id="story-prev" class="round" data-arrow="left" ><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#CaretLeft"/></svg></button><button id="story-next" class="round" data-arrow="right" ><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#CaretRight"/></svg></button>
+      </div>
+    </section>
+
+    <section id="profile" class="tour-section" aria-labelledby="profile-title">
+      <div class="shell">
+        <div class="headline">
+          <div class="chapter"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#UserFocus"/></svg><span data-zh="AI 协作画像">AI collaboration profile</span></div>
+          <h2 id="profile-title" data-zh="你和 AI，谁先出招？">Who takes the lead?</h2>
+          <p data-zh="先抛给 AI 一个想法，还是等它先提案？最后一稿谁来写？从 20 个日常情境里，找到你的协作偏好。">Do you let AI pitch the first idea? Who gets the last word? Explore 16 ways to work together, or answer 20 questions to find yours.</p>
+          <button class="pill black start-survey"><span data-zh="测测我的协作画像">Find my type</span><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#ArrowUpRight"/></svg></button>
+        </div>
+        <div class="role-stage" id="roles">
+          <div id="portrait"></div>
+          <div class="role-about">
+            <div id="role-family"></div>
+            <div id="role-code"></div>
+            <h3 id="role-name"></h3>
+            <p id="role-quote"></p>
+            <p id="role-story"></p>
+            <button class="pill glass" id="read-role"><span data-zh="展开画像详情">Read the full profile</span><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#ArrowUpRight"/></svg></button>
+          </div>
+          <div class="role-grid"></div>
+        </div>
+        <div class="profile-lab">
+          <div class="preference">
+            <h3 data-zh="换一个字母试试。">Switch one letter.</h3>
+            <p data-zh="从发散还是深挖，到谁负责收尾。切换任意一个偏好，看看画像怎么变。">Four decisions shape the way you collaborate. Try a different answer and watch your profile change.</p>
+          </div>
+          <div id="switches"></div>
+        </div>
+        <div class="profile-details">
+          <div class="profile-crops"></div>
+          <button class="lens" data-view="profile" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#MagnifyingGlassPlus"/></svg><span data-zh="放大查看问卷、结果和图鉴">Enlarge all three screens</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="receipt" class="tour-section" aria-labelledby="ticket-title">
+      <div class="shell receipt-layout">
+        <div class="receipt-intro">
+          <div class="chapter"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#Receipt"/></svg><span data-zh="用量小票">Usage receipt</span></div>
+          <h2 id="ticket-title" data-zh="今天的 AI，花了多少？">A receipt for your AI.</h2>
+          <p data-zh="选一个时间段，按模型查看 Token 用量和预估费用。捏住条形码往下拉，撕下这张小票。">Choose a period to see tokens and estimated costs by model. Pull down on the barcode to tear off the receipt.</p>
+          <div class="segmented" id="receipt-period" role="group"></div>
+          <div class="print-tools">
+            <button class="pill" id="reprint"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#ArrowCounterClockwise"/></svg><span data-zh="重新打印">Print again</span></button>
+            <button class="lens" data-view="receipt" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#MagnifyingGlassPlus"/></svg><span data-zh="查看应用截图">View screenshot</span></button>
+          </div>
+        </div>
+        <div class="ticket-stage">
+          <div class="ticket-machine" aria-hidden="true"><i></i><span></span></div>
+          <div class="ticket-slot"><div class="ticket-grip" tabindex="0" role="button"></div></div>
+          <span id="ticket-status" role="status"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="reports" class="tour-section" aria-labelledby="reports-title">
+      <div class="headline shell">
+        <div class="chapter"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#ChartLineUp"/></svg><span data-zh="月报与年报">Monthly & yearly reports</span></div>
+        <h2 id="reports-title" data-zh="把这一年，翻成六张卡。">Your year in six cards.</h2>
+        <p data-zh="最常用的模型、最忙的一天、最长的连续活跃记录。切换月报和年报，看看你的节奏怎么变。">Revisit your busiest day, favorite models and longest streak. Switch from a month to a year for the bigger picture.</p>
+        <div id="report-period" class="segmented" role="group"><button data-zh="月报">Month</button><button data-zh="年报">Year</button></div>
+      </div>
+      <div id="report-rail" class="card-rail" role="group"></div>
+      <div class="pager shell">
+        <div class="track-count"><b id="report-n">01</b> / 06</div>
+        <button class="lens" data-view="reports" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#MagnifyingGlassPlus"/></svg><span data-zh="六张一起看">View all six</span></button>
+        <button id="report-prev" class="round" data-arrow="left" ><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#CaretLeft"/></svg></button><button id="report-next" class="round" data-arrow="right" ><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#CaretRight"/></svg></button>
+      </div>
+    </section>
+
+    <section id="privacy" class="tour-section" aria-labelledby="privacy-title">
+      <div class="shell privacy-layout">
+        <img src="site/media/lock.webp" alt="" width="800" height="800" loading="lazy" class="lock">
+        <div>
+          <div class="chapter"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#LockKey"/></svg><span data-zh="本地隐私">Local privacy</span></div>
+          <h2 id="privacy-title" data-zh="数据，留在你的 Mac。">It stays on your Mac.</h2>
+          <p data-zh="解析会话、统计 Token、估算费用，都在本机完成。断开网络，照常查看。">Your Mac reads local session logs, counts tokens and estimates costs. All of it works offline.</p>
+          <ul class="privacy-points">
+            <li><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#WifiSlash"/></svg><span data-zh="无需登录，也不用 API Key。">No sign-in or API key required.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#ShieldCheck"/></svg><span data-zh="不上传代码、会话内容和用量统计。">Your code, conversations and usage stats are never uploaded.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#EyeSlash"/></svg><span data-zh="分享截图前，还可以一键隐藏项目名。">Blur project names before sharing a screenshot.</span></li>
+          </ul>
+          <small data-zh="检查更新时会访问 GitHub。可在「设置 → 通用」关闭自动检查。">Update checks contact GitHub. Turn off automatic checks in Settings → General.</small>
+          <button class="lens" data-view="privacy" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#MagnifyingGlassPlus"/></svg><span data-zh="看看隐藏项目名后的效果">View a private flow chart</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="shell questions" aria-labelledby="faq-title">
+      <div>
+        <h2 id="faq-title" data-zh="常见问题">FAQ</h2>
+        <a class="more" target="_blank" rel="noopener" href="https://github.com/Hyzenciaga/token-dance-releases/issues/new">
+          <span data-zh="在 GitHub 上提问">Ask on GitHub</span>
+          <svg class="icon"><use href="site/media/icons.svg?v=2#ArrowUpRight"/></svg>
+        </a>
+      </div>
+      <div class="answers">
+        <details>
+          <summary data-zh="需要绑定账号或提供 API Key 吗？">Do I need an account or an API key?</summary>
+          <p data-zh="不需要。Token Dance 读取这台 Mac 上的本地会话记录。统计和费用估算都在本机完成，离线也能查看。">No. Token Dance reads session logs on this Mac. It calculates usage and estimates costs locally, even offline.</p>
+        </details>
+        <details>
+          <summary data-zh="预估费用和实际账单一样吗？">How are costs estimated?</summary>
+          <p data-zh="应用按会话中记录的用量和可用的模型价格估算费用。不同工具能提供的字段不同，订阅账单、套餐限额和剩余额度以服务商为准。">Token Dance applies available model prices to logged usage. The details depend on what each tool records. Check your provider for actual charges and remaining quota.</p>
+        </details>
+        <details>
+          <summary data-zh="支持哪些 Mac？首次如何打开？">Which Macs are supported? How do I launch it?</summary>
+          <p data-zh="目前提供 Apple Silicon 版本，适用于 macOS 12 及以上。把应用拖进「应用程序」，启动后点击菜单栏星标。当前测试版尚未通过 Apple 公证，如遇开发者验证提示，请先查看首次打开指南。">Use an Apple Silicon Mac with macOS 12 or later. Drag the app into Applications and open it, then click the star in your menu bar. This alpha is not notarized by Apple. Read the first-launch guide if macOS cannot verify the developer.</p>
+          <a class="more" data-guide target="_blank" rel="noopener" href="https://github.com/Hyzenciaga/token-dance-releases/blob/main/INSTALL.md#first-launch" data-zh="首次打开指南">First-launch guide</a>
+        </details>
+        <details>
+          <summary data-zh="明明用过 AI，为什么看不到数据？">Why is my dashboard empty?</summary>
+          <p data-zh="先检查日期范围和「数据源」开关。当前版本可读取 Claude Code、Codex、Gemini CLI、Antigravity、Qoder 桌面版、OpenCode、WorkBuddy、Kimi 和 DeepSeek Harness 的本地记录。没有在本机留下用量记录的会话不会显示。Cursor 和 Copilot 还在接入计划中。">First check the date range and enabled sources. This version reads local sessions from Claude Code, Codex, Gemini CLI, Antigravity, Qoder Desktop, OpenCode, WorkBuddy, Kimi and DeepSeek Harness. A session without a local usage log won’t appear. Cursor and Copilot are planned.</p>
+        </details>
+        <details>
+          <summary data-zh="菜单栏找不到图标，怎么打开面板？">Where did the menu bar icon go?</summary>
+          <p data-zh="菜单栏空间不够时，图标可能被挤掉。用聚焦搜索或访达重新打开 Token Dance 就能唤出面板。也可以在「设置 → 通用」里开启「在程序坞显示 Token Dance」。">A crowded menu bar can hide the icon. Reopen Token Dance with Spotlight or Finder to bring up the panel. You can also enable Show in Dock in Settings → General.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="outro">
+      <img src="site/media/app-icon.png" width="88" height="88" loading="lazy" alt="">
+      <h2>Token Dance</h2>
+      <p data-zh="从下一次 AI 编程开始，记录你的节奏。">Find the rhythm in your next coding session.</p>
+      <div class="buttons">
+        <a class="button primary" href="https://github.com/Hyzenciaga/token-dance-releases/releases/latest/download/Token-Dance-macOS-arm64.dmg">
+          <svg class="icon"><use href="site/media/icons.svg?v=2#AppleLogo"/></svg>
+          <span data-zh="下载 macOS 版">Download for Mac</span>
+        </a>
+        <button class="button secondary" data-install>
+          <svg class="icon"><use href="site/media/icons.svg?v=2#Sparkle"/></svg>
+          <span data-zh="让 AI 帮我安装">Install with AI</span>
+        </button>
+      </div>
+      <div class="requirements"><span>Apple Silicon</span><span>macOS 12+</span><a data-guide target="_blank" rel="noopener" href="https://github.com/Hyzenciaga/token-dance-releases/blob/main/INSTALL.md#first-launch" data-zh="首次打开指南">First-launch guide</a></div>
+    </section>
+  </main>
+  <footer class="shell">
+    <a class="brand" href="#top"><span class="mark"></span>Token Dance</a>
+    <a href="https://github.com/Hyzenciaga/token-dance-releases/releases" target="_blank" rel="noopener" data-zh="版本记录">Releases</a>
+    <a href="https://github.com/Hyzenciaga/token-dance-releases" target="_blank" rel="noopener">GitHub</a>
+    <a class="up" href="#top" aria-label="Back to top"><svg class="icon"><use href="site/media/icons.svg?v=2#ArrowUp"/></svg></a>
+  </footer>
+
+  <dialog id="install" aria-labelledby="install-title">
+    <button class="close" aria-label="Close"><svg class="icon"><use href="site/media/icons.svg?v=2#X"/></svg></button>
+    <h3 id="install-title" data-zh="让 AI 帮我安装">Install with AI</h3>
+    <p data-zh="把这句话发给能在你 Mac 上使用终端的 AI 编程助手。">Send this to a coding assistant with terminal access on your Mac.</p>
+    <p id="prompt" data-zh="请帮我安装并打开 Token Dance，按 https://github.com/Hyzenciaga/token-dance-releases 里的 INSTALL.zh-CN.md 操作。如果已经安装，请保留原版。遇到 macOS 安全提示时，请一步步教我确认。">Please install and open Token Dance from https://github.com/Hyzenciaga/token-dance-releases using its INSTALL.md. Keep any existing installation. If macOS needs my confirmation, walk me through it.</p>
+    <button id="copy" class="button primary"><svg class="icon"><use href="site/media/icons.svg?v=2#Copy"/></svg><span data-zh="复制安装提示词">Copy prompt</span></button>
+    <div id="copied" role="status"></div>
+    <a class="more" data-guide target="_blank" rel="noopener" href="https://github.com/Hyzenciaga/token-dance-releases/blob/main/INSTALL.md#first-launch" data-zh="首次打开指南">First-launch guide</a>
+  </dialog>
+
+  <dialog id="music" aria-labelledby="music-title">
+    <button class="close" aria-label="Close"><svg class="icon"><use href="site/media/icons.svg?v=2#X"/></svg></button>
+    <h3 id="music-title" data-zh="把一天压进 24 秒">One day in 24 seconds</h3>
+    <p data-zh="每盘磁带对应一天的示例用量。每秒代表一小时，波形越高，用的 Token 越多。展开歌词，点哪句就从哪句开始听。">Each tape plays a sample day of coding. One second is one hour. Taller bars mean more tokens. Open the lyrics and tap a line to play from there.</p>
+    <div id="playlist" lang="en"></div>
+    <details id="sleeve">
+      <summary><span data-zh="歌词">Lyrics</span> <b lang="en" id="lyric-title"></b></summary>
+      <div id="lyrics" lang="en"></div>
+    </details>
+  </dialog>
+
+  <dialog id="lightbox" aria-label="Product screenshots">
+    <div class="viewer-head">
+      <strong id="shot-name"></strong>
+      <button class="close" aria-label="Close"><svg class="icon"><use href="site/media/icons.svg?v=2#X"/></svg></button>
+    </div>
+    <div class="viewport"><img alt="" id="large-shot"></div>
+    <div class="viewer-foot">
+      <button id="back-shot" aria-label="Previous"><svg class="icon"><use href="site/media/icons.svg?v=2#CaretLeft"/></svg></button>
+      <button id="magnify" aria-label="Zoom"><svg class="icon"><use href="site/media/icons.svg?v=2#MagnifyingGlassPlus"/></svg><span>100%</span></button>
+      <button id="next-shot" aria-label="Next"><svg class="icon"><use href="site/media/icons.svg?v=2#CaretRight"/></svg></button>
+    </div>
+  </dialog>
+
+  <dialog id="medal-viewer" aria-labelledby="medal-name">
+    <button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#X"/></svg></button>
+    <div id="medal-series"></div>
+    <div class="medal-stage">
+      <button id="prev-medal" class="round" data-arrow="left" ><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#CaretLeft"/></svg></button>
+      <button class="rotate-medal">
+        <span class="coin">
+          <img alt="" width="208" height="228" draggable="false">
+          <img alt="" width="208" height="228" draggable="false">
+        </span>
+      </button>
+      <button id="next-medal" class="round" data-arrow="right" ><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#CaretRight"/></svg></button>
+    </div>
+    <h3 id="medal-name" aria-live="polite"></h3>
+    <p id="medal-rule"></p>
+    <button id="flip" class="pill"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#ArrowsClockwise"/></svg><span></span></button>
+    <small data-zh="拖动旋转 · 空格翻面 · 日期为示例">Drag to rotate · Space to flip · Example dates</small>
+    <div class="medal-strip"></div>
+  </dialog>
+
+  <dialog id="card-viewer" aria-label="Card">
+    <button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#X"/></svg></button>
+    <div id="enlarged"></div>
+    <div class="card-navigation">
+      <button id="prev-card" class="round" data-arrow="left" ><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#CaretLeft"/></svg></button><span id="card-index" role="status"></span><button id="next-card" class="round" data-arrow="right" ><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#CaretRight"/></svg></button>
+    </div>
+  </dialog>
+
+  <dialog id="role-viewer" aria-labelledby="full-type">
+    <button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#X"/></svg></button>
+    <div id="role-content"></div>
+    <div class="card-navigation"><button id="prev-role" class="round" data-arrow="left" ><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#CaretLeft"/></svg></button><span id="type-index"></span><button id="next-role" class="round" data-arrow="right" ><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#CaretRight"/></svg></button></div>
+  </dialog>
+
+  <dialog id="survey" aria-label="AI collaboration profile">
+    <button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#X"/></svg></button>
+    <div id="survey-body"></div>
+  </dialog>
+</body>
+</html>

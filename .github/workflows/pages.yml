@@ -1,0 +1,53 @@
+name: Publish Token Dance app and films
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - site/*.js
+      - site/*.css
+      - site/content/**
+      - site/fonts/**
+      - site/media/**
+      - site/film/**
+      - site/redirect.html
+      - scripts/build-pages.sh
+      - images/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Stage static files
+        run: bash scripts/build-pages.sh
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

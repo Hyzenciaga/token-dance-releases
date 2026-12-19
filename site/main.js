@@ -1,5 +1,5 @@
 import { initDeck } from './deck.js?v=3';
-import { renderMedals } from './medals.js?v=2';
+import { renderMedals } from './medals.js?v=4';
 import { renderProfile } from './profile.js?v=2';
 import { renderCards } from './cards.js?v=2';
 import { renderFlow } from './flow.js?v=2';
@@ -200,10 +200,12 @@ function translate() {
   label('#period, #receipt-period, #report-period', 'Period','时间范围');
   label('#cards', 'Story cards','故事卡片');
   label('#report-rail', 'Report cards','报告卡片');
-  label('#series','Medal series','勋章系列');
+  label('.medal-strip', 'Switch medals', '切换勋章');
   label('#survey','AI collaboration profile','AI 协作画像');
   label('[data-arrow=left]', 'Previous','上一个');
   label('[data-arrow=right]', 'Next','下一个');
+  label('#prev-shelf', 'Previous medal on display', '展示上一枚');
+  label('#next-shelf', 'Next medal on display', '展示下一枚');
   label('#prev-medal','Previous medal','上一枚勋章');
   label('#next-medal','Next medal','下一枚勋章');
   detailsGallery();

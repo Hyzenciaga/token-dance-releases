@@ -15,8 +15,9 @@
   <link rel="preload" href="site/media/tape-a.webp" as="image">
   <link rel="stylesheet" href="site/style.css?v=3">
   <link rel="stylesheet" href="site/artworks.css?v=2">
-  <link rel="stylesheet" href="site/tour.css?v=2">
-  <script type="module" src="site/main.js?v=3"></script>
+  <link rel="stylesheet" href="site/tour.css?v=4">
+  <link rel="stylesheet" href="site/medals.css?v=4">
+  <script type="module" src="site/main.js?v=4"></script>
 </head>
 <body id="top">
   <a class="skip" href="#features" data-zh="跳到产品预览">Skip to features</a>
@@ -182,20 +183,16 @@
     <section id="medals" class="tour-section dark" aria-labelledby="award-title">
       <div class="headline shell">
         <div class="chapter"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#Medal"/></svg><span data-zh="勋章馆">Medal collection</span></div>
-        <h2 id="award-title" data-zh="每个第一次，都值得一枚勋章。">Every first deserves a medal.</h2>
-        <p data-zh="第一次用满百万 Token，第一次连续活跃一周。点开勋章，翻到背面，看看是哪一天。">Your first million tokens. A week without a break. Open a medal and turn it over to see the day it happened.</p>
+        <h2 id="award-title" data-zh="每个第一次，&#10;都值得一枚勋章。">Every first deserves a medal.</h2>
+        <p data-zh="连续活跃一周，或是一天用掉一亿 Token。&#10;翻过勋章，看看你第一次达成的日子。">A seven-day streak. A hundred million tokens in a day. Turn a medal over to see when you first earned it.</p>
       </div>
       <div class="showcase">
         <div id="spotlights"></div>
         <div class="shelf-tools">
           <button id="prev-shelf" class="round" data-arrow="left" ><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#CaretLeft"/></svg></button>
-          <button class="pill" id="browse-medals" aria-expanded="false" aria-controls="cabinet"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#SquaresFour"/></svg><span data-zh="查看全部 79 枚勋章">Explore all 79 medals</span></button>
+          <button class="pill" id="browse-medals" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#ArrowsOutSimple"/></svg><span data-zh="查看 3D 勋章">View in 3D</span></button>
           <button id="next-shelf" class="round" data-arrow="right" ><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#CaretRight"/></svg></button>
         </div>
-      </div>
-      <div class="shell" id="cabinet" hidden>
-        <div id="series" role="group"></div>
-        <div id="all-medals"></div>
       </div>
       <div class="gallery-link"><button class="lens" data-view="milestones" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#MagnifyingGlassPlus"/></svg><span data-zh="查看成就页细节">See achievements in the app</span></button></div>
     </section>
@@ -395,24 +392,71 @@
     </div>
   </dialog>
 
-  <dialog id="medal-viewer" aria-labelledby="medal-name">
-    <button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#X"/></svg></button>
-    <div id="medal-series"></div>
+  <dialog id="medal-viewer" aria-labelledby="medal-name" aria-describedby="medal-rule">
+    <div class="medal-sky" aria-hidden="true">
+      <svg id="medal-stars" width="100%" height="100%"></svg>
+      <svg class="medal-land" viewBox="0 0 1500 420" preserveAspectRatio="none">
+        <path opacity=".26" d="M0 85l60 34 121-88 105 98 54-19 146 104 190 46 187-19 208-80 45-33 46 14 88-77 51 44 64-29 135-71v411H0Z"/>
+        <path fill="#fff" opacity=".64" d="m114 80 67-49 105 98-89-58 16 23-61-32zm1048 62 88-77 51 44-44-17 15 23-36-17Z"/>
+        <path opacity=".33" d="M0 80l88 67 40-5 84 35 55-38 140 98 246 74 281-58 100-66 52 23 244-104 51 14 119-61v361H0Z"/>
+        <path opacity=".49" d="m0 156 112 49 89-7 195 96 231 60 212-24 211-37 207-50 100-52 26 8 117-62v283H0Z"/>
+        <path d="m0 205 132 62 67 12 82 33 204 51 352 20 220-26 219-66 153-30 71-38v197H0Z"/>
+      </svg>
+      <i class="medal-planet"></i>
+      <i class="medal-meteor"></i>
+      <i class="medal-meteor second"></i>
+      <i class="medal-horizon"></i>
+    </div>
+    <div class="medal-header">
+      <div class="medal-heading">
+        <svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#Sparkle"/></svg>
+        <b id="medal-series"></b><i></i><span id="medal-chapter"></span>
+      </div>
+      <div>
+        <button id="medal-theme">
+          <svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=4#Sun"/></svg>
+        </button>
+        <button class="close" aria-label="Close" autofocus><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#X"/></svg></button>
+      </div>
+    </div>
     <div class="medal-stage">
-      <button id="prev-medal" class="round" data-arrow="left" ><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#CaretLeft"/></svg></button>
-      <button class="rotate-medal">
-        <span class="coin">
+      <button id="prev-medal"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#CaretLeft"/></svg></button>
+      <div class="medal-halo" aria-hidden="true">
+        <svg viewBox="0 0 400 400" fill="none" stroke="currentColor">
+          <circle cx="200" cy="200" r="181" stroke-width=".65" opacity=".36"/>
+          <circle cx="200" cy="200" r="191" stroke-width="4" stroke-dasharray=".7 9.3" opacity=".6"/>
+          <circle cx="200" cy="200" r="151" stroke-width=".5" opacity=".32"/>
+          <defs>
+            <g id="medal-star" fill="currentColor" stroke="none">
+              <path d="M200 7Q201 18 211 19Q201 20 200 31Q199 20 189 19Q199 18 200 7Z"/>
+              <circle cx="181" cy="20.5" r="2"/>
+            </g>
+          </defs>
+          <use href="#medal-star" transform="rotate(25 200 200)"/>
+          <use href="#medal-star" transform="rotate(125 200 200)"/>
+          <use href="#medal-star" transform="rotate(210 200 200)"/>
+          <use href="#medal-star" transform="rotate(307 200 200)"/>
+        </svg>
+      </div>
+      <button class="rotate-medal" aria-describedby="medal-hint">
+        <span class="medal-solid" aria-hidden="true">
           <img alt="" width="208" height="228" draggable="false">
           <img alt="" width="208" height="228" draggable="false">
         </span>
+        <canvas aria-hidden="true"></canvas>
       </button>
-      <button id="next-medal" class="round" data-arrow="right" ><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#CaretRight"/></svg></button>
+      <button id="next-medal"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#CaretRight"/></svg></button>
     </div>
-    <h3 id="medal-name" aria-live="polite"></h3>
-    <p id="medal-rule"></p>
-    <button id="flip" class="pill"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#ArrowsClockwise"/></svg><span></span></button>
-    <small data-zh="拖动旋转 · 空格翻面 · 日期为示例">Drag to rotate · Space to flip · Example dates</small>
-    <div class="medal-strip"></div>
+    <div class="medal-caption">
+      <div aria-live="polite" aria-atomic="true">
+        <div id="medal-number"></div>
+        <h2 id="medal-name"></h2>
+        <p id="medal-rule"></p>
+      </div>
+      <button id="flip"><svg class="icon" aria-hidden="true"><use href="site/media/icons.svg?v=2#ArrowsClockwise"/></svg><span></span></button>
+      <div id="medal-hint"><span data-zh="拖动旋转">Drag to rotate</span><i></i><span data-zh="空格翻面">Space to flip</span></div>
+    </div>
+    <div class="medal-strip" role="group"></div>
   </dialog>
 
   <dialog id="card-viewer" aria-label="Card">

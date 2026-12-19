@@ -29,7 +29,7 @@ html { scroll-padding-top: 58px }
 }
 .guide-inner, .mini-brand, #chapters, .segmented, .lens, .chapter, .pill, .pager, .round,
 .caption-line, .card-navigation, .flow-bar, .flow-foot, .flow-brand, .flow-stats, .blur-toggle,
-#reset-flow, .shelf-tools, #series, .card-navigation, .print-tools, .story-kicker, .privacy-points li {
+#reset-flow, .shelf-tools, .card-navigation, .print-tools, .story-kicker, .privacy-points li {
   display:flex;
   align-items:center;
 }
@@ -145,11 +145,15 @@ dialog h3 { letter-spacing:-.03em }
 #detail-shot:hover .zoom { transform:scale(1.06) }
 
 /* The collection and its two-sided medals */
-.dark, #medal-viewer { --accent:#e0ccff; --muted:#c4bfd6; background:#181622; color:#fff }
-.dark { overflow:clip; background:radial-gradient(ellipse 58% 62% at 50% 58%,#36304c 0%,#1f1b30 72%,#1a1728 100%) }
+.dark {
+  --accent:#e0ccff; --muted:#c4bfd6;
+  overflow:clip; color:#fff;
+  background:radial-gradient(ellipse 58% 62% at 50% 58%,#36304c 0%,#1f1b30 72%,#1a1728 100%);
+}
 .dark .chapter { color:#ffda8f }
 .dark .headline p { max-width:34em }
-#spotlights { --badge:clamp(122px,15vw,226px); position:relative; height:calc(var(--badge) * 1.7); max-width:1640px; margin:44px auto 20px; touch-action:pan-y }
+#medals:lang(zh) .headline p { white-space:pre-line; text-wrap:balance }
+#spotlights { --badge:clamp(122px,17.6vw,242px); position:relative; height:calc(var(--badge) * 1.7); max-width:1640px; margin:44px auto 20px; touch-action:pan-y }
 #spotlights button {
   position:absolute; width:var(--badge); top:46%; left:50%;
   translate:calc(-50% + var(--step) * 107%) calc(-50% + var(--dist) * 5%);
@@ -159,46 +163,22 @@ dialog h3 { letter-spacing:-.03em }
   transition:translate .55s var(--ease-spring), scale .55s var(--ease-spring),rotate .5s,opacity .4s;
 }
 #spotlights button[data-distance="0"] { color:#ffdb96 }
-#spotlights img, #all-medals img, .medal-strip img { transition:transform .35s var(--ease-spring),filter .4s; filter:drop-shadow(0 12px 9px #0800174d); width:100% }
-#spotlights button:hover img, #all-medals button:hover img, .medal-strip button:hover img { transform:translateY(-6%) scale(1.08); filter:drop-shadow(0 8px 15px #ffbf7f52) }
-#spotlights button span, #all-medals button span { display:block; font-weight:650; margin-top:12px }
-.dark .round, #medal-viewer .round, #medal-viewer .pill { border:1px solid #ffffff40; background-color:#ffffff0a; color:white }
-.dark .round:hover, #medal-viewer :is(.round,.pill,.close):hover { background:#ffffff1c }
+#spotlights img { transition:transform .35s var(--ease-spring),filter .4s; filter:drop-shadow(0 12px 9px #0800174d); width:100% }
+#spotlights button:hover img { transform:translateY(-6%) scale(1.08); filter:drop-shadow(0 8px 15px #ffbf7f52) }
+#spotlights button span { display:block; font-weight:650; margin-top:12px }
+.dark .round { border:1px solid #ffffff40; background-color:#ffffff0a; color:white }
+.dark .round:hover { background:#ffffff1c }
 .shelf-tools { justify-content:center; gap:18px }
-#browse-medals { background:white; color:#181622; scroll-margin-top:35px }
+#browse-medals { background:white; color:#181622 }
 .gallery-link { display:flex; justify-content:center; margin-top:18px }
-#cabinet { margin-top:44px }
-#series { justify-content:center; gap:7px; flex-wrap:wrap }
-#series button { color:#cec8e3; font-size:14px; font-weight:610; border-radius:32px; padding:11px 16px }
-#series button[aria-pressed=true], #series button:hover { background:#ffffff20; color:#fff }
-#all-medals { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:32px 22px; margin:38px auto 52px }
-#all-medals button { font-size:14px; align-self:start }
-#all-medals img { max-width:133px; margin:auto }
-#all-medals span { color:#e7e0fd }
-#medal-viewer {
-  width:min(94%,660px);
-  padding:32px 28px 20px;
-  text-align:center;
-  background:radial-gradient(ellipse at 48% 28%,#4b3d66 0%,#211d34 52%,#191726);
-  border:1px solid #ffffff18;
-}
-#medal-viewer::backdrop { background:#0d0b17cd }
 dialog:focus-visible { outline:none }
-#medal-series { color:#e1cbfa; font-size:14px; font-weight:600 }
-.medal-stage { display:grid; grid-template-columns:auto 1fr auto; align-items:center; margin:15px auto }
-.rotate-medal { width:min(100%,335px,36dvh); justify-self:center; perspective:920px; touch-action:none; user-select:none; -webkit-user-select:none; cursor:grab }
-.coin { display:grid; transform-style:preserve-3d; transform:rotateY(var(--angle,0deg)); transition:transform .64s var(--ease-spring) }
-.coin img { width:100%; grid-area:1/1; backface-visibility:hidden; -webkit-backface-visibility:hidden; pointer-events:none; filter:drop-shadow(0 8px 12px #0e082e5e) }
-.coin img:last-child { transform:rotateY(180deg) }
-.held { cursor:grabbing }
-.held .coin { transition:none }
-#medal-name { font-size:30px; margin:0 0 7px; color:white }
-#medal-rule { color:#ede8f3; margin:0; font-size:17px }
-#flip { margin:18px auto 12px; min-height:43px; padding:8px 22px; font-size:15px }
-.medal-strip { display:flex; overflow:auto; scrollbar-width:none; gap:8px; padding:11px 0; margin:12px auto 0; width:fit-content; max-width:100% }
-.medal-strip button { flex:0 0 54px; border-radius:10px; padding:4px; opacity:.58 }
-.medal-strip button[aria-pressed=true],.medal-strip button:hover { opacity:1; background:#ffffff22 }
-.medal-strip button:focus-visible { outline-offset:-2px }
+@media (min-width:761px) and (max-height:900px) {
+  #medals { padding-block:clamp(36px,6.5dvh,62px) }
+  #medals .chapter { margin-bottom:14px }
+  #medals .headline p { margin-top:14px }
+  #spotlights { --badge:min(17.6vw,28dvh,242px); height:calc(var(--badge) * 1.58); margin-block:30px 12px }
+  #medals .gallery-link { margin-top:8px }
+}
 
 /* Illustrated usage stories and the app’s report sheets */
 #stories, #reports { background:#f0ede7; overflow:clip }
@@ -425,7 +405,6 @@ progress::-webkit-progress-value { background:var(--accent) }
   #story-dots button { width:12px }
   .profile-crops { gap:4%; padding:4% }
   .crop-title { font-size:14px }
-  #all-medals { grid-template-columns:repeat(5,1fr) }
   .headline p { max-width:32em }
 }
 @media (max-width:760px) {
@@ -469,23 +448,11 @@ progress::-webkit-progress-value { background:var(--accent) }
   #detail-list button > span { font-size:18px }
   #detail-list p { font-size:15px }
   #detail-shot { max-width:480px; margin:auto; border-radius:24px }
-  #spotlights { --badge:clamp(121px,34vw,214px); margin:29px auto 18px; height:calc(var(--badge) * 2) }
+  #spotlights { --badge:clamp(96px,31.25vw,210px); margin:29px auto 18px; height:calc(var(--badge) * 2) }
   #spotlights button { font-size:14px }
-  #spotlights [data-distance="3"],#spotlights [data-distance="2"] { visibility:hidden }
+  #spotlights [data-distance="2"] { visibility:hidden }
   .shelf-tools { gap:12px }
   .round { width:40px; height:40px; font-size:14px }
-  #all-medals { grid-template-columns:repeat(3,1fr); gap:22px 14px; margin-block:24px }
-  #all-medals button { font-size:13px }
-  #series { gap:6px }
-  #series button { font-size:13px; padding:8px 10px }
-  #medal-viewer { padding:26px 13px 12px }
-  .medal-stage { margin:22px 0 14px }
-  #medal-name { font-size:26px }
-  #medal-rule { font-size:16px }
-  #medal-series { font-size:13px; padding-right:6px }
-  #medal-viewer small { white-space:normal; font-size:12px }
-  .medal-strip button { flex-basis:44px }
-  .medal-strip { gap:4px }
   .story-intro, .receipt-intro { flex-direction:column; text-align:center; align-items:center; justify-content:center; gap:21px }
   .story-intro .chapter, .receipt-intro .chapter { justify-content:center }
   #story-dots { display:none }
@@ -542,6 +509,8 @@ progress::-webkit-progress-value { background:var(--accent) }
   #playlist small { white-space:normal; font-size:12px }
 }
 @media (max-width:470px) {
+  #award-title:lang(zh) { white-space:pre-line }
+  #medals:lang(zh) .headline p { font-size:clamp(14px,4.25vw,16px) }
   .flow-brand .mark { display:none }
   .flow-bar .segmented button { font-size:12px; padding:8px }
   #report-rail .story-card, #enlarged .story-card { padding-inline:14px }
@@ -572,13 +541,17 @@ progress::-webkit-progress-value { background:var(--accent) }
   .shelf-tools { gap:9px }
   #browse-medals { font-size:14px; padding-inline:13px }
   .card-navigation { margin-top:15px }
-  #medal-viewer .close { top:6px; right:6px }
-  .medal-stage .round { width:33px; height:33px }
   .who { grid-template-columns:1fr }
   .who .rg-art { width:96px }
   #role-viewer { padding-top:16px }
 }
+@media (max-width:760px) and (max-height:660px) {
+  #medals { padding-block:30px }
+  #medals .chapter { margin-bottom:12px }
+  #spotlights { height:calc(var(--badge) * 1.83); margin-block:22px 12px }
+  #medals .gallery-link { margin-top:8px }
+}
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto }
-  .ticket-grip, .lock, .coin, .role-grid button, #spotlights button { transition:none }
+  .ticket-grip, .lock, .role-grid button, #spotlights button { transition:none }
 }

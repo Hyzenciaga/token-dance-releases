@@ -1,18 +1,28 @@
-import { $, $$, t, pad, wrap, animate, centerInRail, controls, reduced } from './ui.js?v=2';
+import { $, t, pad, wrap, animate, centerInRail, controls } from './ui.js?v=2';
 import { medals, series, die } from './content/medals.js';
+import { medallion } from './medallion.js?v=4';
 
-const standouts = ['s_10m', 'v_5', 'h_s7', 'h_peak100m', 's_5b', 'c_read1b', 's_8t'];
-const showcase = standouts.map(id => medals.find(item => item.id === id));
+// One specimen per series. These are demonstration stamps, never personal data.
+const featured = {
+  vendors: ['v_5', 0, ['Model crew', '模型小队'], '2026.01.05', '14:09'],
+  peak: ['h_peak100m', 0, ['Mountains', '群山'], '2026.02.02', '13:10'],
+  tokens: ['s_5b', 1, ['In orbit', '飞向星海'], '2026.04.07', '16:58'],
+  streak: ['h_s7', 1, ['Moon phases', '月相'], '2026.01.08', '22:17'],
+  cache: ['c_read1b', 2, ['Library', '藏书'], '2026.03.06', '09:16']
+};
+const showcase = Object.entries(featured).map(([track, [id, scene, chapter, date, time]]) => ({
+  ...medals.find(m => m.track === track && m.id === id), scene, chapter, date, time
+}));
 const shelf = $('#spotlights');
-const chooser = $('#series');
-const grid = $('#all-medals');
 const viewer = $('#medal-viewer');
 const rotor = $('.rotate-medal');
 const strip = $('.medal-strip');
-const src = item => 'site/media/medals/' + item.id + '.svg';
-let group = 'all';
-let center = 3;
-let item, list, angle = 0;
+const coin = medallion(rotor, setSide);
+const src = m => 'site/media/medals/' + m.id + '.svg';
+const count = showcase.length;
+let center = showcase.findIndex(m => m.id === 's_5b');
+let current, night, flipped, entryWidth;
+let initial = true;
 
 function goal(m) {
   const n = m.target;
@@ -21,44 +31,47 @@ function goal(m) {
     tokens: t('Use ' + m.label + ' tokens in total', '累计使用 ' + amountZh + ' Token'),
     peak: t('Use ' + m.label + ' tokens in one day', '单日使用 ' + amountZh + ' Token'),
     streak: t('Be active for ' + n + ' consecutive days', '连续活跃 ' + n + ' 天'),
-    vendors: t(n === 1 ? 'Use your first model' : 'Use models from ' + n + ' makers', '使用 ' + n + ' 家厂商的模型'),
+    vendors: t('Use models from ' + n + ' makers', '使用 ' + n + ' 家厂商的模型'),
     cache: t('Read ' + m.label + ' tokens from cache', '累计从缓存读取 ' + amountZh + ' Token')
   }[m.track];
 }
 
-function reverse(m) {
-  // Illustration dates are monotonic within each medal series.
-  const date = new Date(Date.UTC(2026, 11, 17) - (m.size - 1 - m.index) * 86400000 * 8);
-  const back = die.replace('_SERIES_', t(...series[m.track]))
-    .replace('_EARNED_', t('FIRST EARNED', '首次达成'))
-    .replace('_DATE_', date.toISOString().slice(0,10).replaceAll('-', '.'))
-    .replace('_NO_', pad(m.index + 1) + ' / ' + pad(m.size));
+function reverse(m, number) {
+  const back = die.replace('_SERIES_', m.time)
+    .replace('_EARNED_', t('FIRST EARNED', '获得时间'))
+    .replace('_DATE_', m.date)
+    .replace('_NO_', number);
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(back);
 }
 
-function medalButton(m, pool, tiny = false) {
+function medalButton(m, i, tiny = false) {
   const b = document.createElement('button');
+  const name = t(...m.name);
   b.innerHTML = '<img alt="" loading="lazy" width="208" height="228" draggable="false" src="' + src(m) + '">' +
-    (tiny ? '' : '<span>' + t(...m.name) + '</span>');
-  b.setAttribute('aria-label', t(...m.name) + ' · ' + goal(m));
+    (tiny ? '' : '<span>' + name + '</span>');
+  b.setAttribute('aria-label', tiny ? name : name + ' · ' + goal(m));
   if (!tiny) b.setAttribute('aria-haspopup', 'dialog');
-  b.onclick = () => show(m, pool);
+  b.onclick = () => show(i);
   return b;
 }
+
 function place() {
+  const middle = Math.floor(count / 2);
   Array.from(shelf.children).forEach((b, i) => {
-    const distance = wrap(i - center + 3, 7) - 3;
+    const distance = wrap(i - center + middle, count) - middle;
     b.style.setProperty('--step', distance);
     b.style.setProperty('--dist', Math.abs(distance));
     b.dataset.distance = Math.abs(distance);
+    b.hidden = Math.abs(distance) > 2;
   });
 }
 function move(step) {
-  center = wrap(center + step, showcase.length);
+  center = wrap(center + step, count);
   place();
 }
 $('#prev-shelf').onclick = () => move(-1);
 $('#next-shelf').onclick = () => move(1);
+$('#browse-medals').onclick = () => show(center);
 let shelfStart;
 shelf.ontouchstart = e => { shelfStart = e.touches[0] };
 shelf.ontouchend = e => {
@@ -67,100 +80,108 @@ shelf.ontouchend = e => {
   if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(end.clientY - shelfStart.clientY)) move(Math.sign(-dx));
 };
 
-function displayGrid() {
-  const pool = group === 'all' ? medals : medals.filter(m => m.track === group);
-  $$('#series button').forEach(b => b.setAttribute('aria-pressed', b.dataset.group === group));
-  grid.replaceChildren(...pool.map(m => medalButton(m, pool)));
+function scene() {
+  const dark = night ?? showcase[current].scene > 0;
+  viewer.dataset.night = dark;
+  viewer.dataset.scene = showcase[current].scene;
+  $('#medal-theme').setAttribute('aria-label', dark ? t('Light scene','浅色场景') : t('Dark scene','深色场景'));
+  $('#medal-theme use').setAttribute('href','site/media/icons.svg?v=4#' + (dark ? 'Sun' : 'MoonStars'));
 }
-$('#browse-medals').onclick = () => {
-  const cabinet = $('#cabinet');
-  cabinet.hidden = !cabinet.hidden;
-  $('#browse-medals').setAttribute('aria-expanded', !cabinet.hidden);
-  $('#browse-medals span').textContent = cabinet.hidden ? t('Explore all 79 medals','查看全部 79 枚勋章') : t('Close collection','收起勋章馆');
-  if (cabinet.hidden) return;
-  displayGrid();
-  $('#browse-medals').scrollIntoView({block:'start',behavior:reduced.matches ? 'instant' : 'smooth'});
+$('#medal-theme').onclick = () => {
+  night = viewer.dataset.night !== 'true';
+  scene();
 };
 
-function syncAngle() {
-  const back = Math.abs(angle % 360) === 180;
-  const action = back ? t('Show front','查看正面') : t('Flip medal','翻到背面');
-  rotor.style.setProperty('--angle', angle + 'deg');
-  rotor.setAttribute('aria-label', action);
-  $('#flip span').textContent = action;
-  $('#flip').setAttribute('aria-pressed', back);
+function updateLink(open) {
+  const url = new URL(location.href);
+  if (open) {
+    url.searchParams.set('medal', showcase[current].id);
+    url.hash = 'medals';
+  } else url.searchParams.delete('medal');
+  if (open && flipped) url.searchParams.set('side', 'back');
+  else url.searchParams.delete('side');
+  if (location.href !== url.href) history.replaceState(history.state, '', url);
 }
-function show(m, pool) {
-  item = m;
-  if (!viewer.open) viewer.showModal();
-  if (list !== pool) {
-    list = pool;
-    strip.replaceChildren(...list.map(entry => medalButton(entry, pool, true)));
-  }
-  angle = 0;
-  rotor.classList.add('held');
-  syncAngle();
-  rotor.firstElementChild.offsetHeight;
-  rotor.classList.remove('held');
-  const [front, back] = rotor.querySelectorAll('img');
-  front.src = src(m);
-  back.src = reverse(m);
+
+function setSide(back) {
+  flipped = back;
+  const m = showcase[current];
+  const stamp = m.date + ' ' + m.time;
+  viewer.dataset.side = back ? 'back' : 'front';
+  $('#medal-rule').textContent = back
+    ? t('Earned ' + stamp + ' · Example', '获得于 ' + stamp + ' · 演示时间') : goal(m);
+  rotor.setAttribute('aria-label', back ? t('Show front','查看正面') : t('Show back','查看背面'));
+  rotor.setAttribute('aria-pressed', back);
+  $('#flip span').textContent = back ? t('Show front','查看正面') : t('View date earned','查看获得时间');
+  updateLink(true);
+}
+
+function show(i, back = false, fromLink = false) {
+  const m = showcase[i];
+  const opening = !viewer.open;
+  const origin = opening && !fromLink && shelf.children[i].querySelector('img').getBoundingClientRect();
+  current = i;
+  const number = pad(i + 1) + ' / ' + pad(count);
+  $('#medal-series').textContent = m.track === 'tokens' ? t('Four seasons','四时纪行') : t(...series[m.track]);
+  $('#medal-chapter').textContent = t(...m.chapter);
   $('#medal-name').textContent = t(...m.name);
-  $('#medal-rule').textContent = goal(m);
-  $('#medal-series').textContent = t(...series[m.track]) + '　' + pad(m.index + 1) + ' / ' + pad(m.size);
-  Array.from(strip.children).forEach((node,i) => node.setAttribute('aria-pressed', list[i] === m));
-  centerInRail(strip.children[list.indexOf(m)]);
-  animate(rotor, [{transform:'scale(.82) rotate(-7deg)',opacity:.32},{transform:'none',opacity:1}],400);
+  $('#medal-number').textContent = 'Nº ' + number;
+  if (opening) {
+    entryWidth = fromLink ? null : innerWidth;
+    night = undefined;
+    if (!strip.childElementCount) {
+      strip.replaceChildren(...showcase.map((entry, index) => medalButton(entry, index, true)));
+    }
+    if (!$('#medal-stars').childElementCount) {
+      $('#medal-stars').innerHTML = Array.from({ length:118 }, (_, n) =>
+        '<circle cx="' + (n * 31.297 % 100) + '%" cy="' + ((n * n * 11.87 + 17) % 93) +
+        '%" r="' + (n % 7 ? .85 : 1.65) + '" fill="currentColor" opacity="' + (.25 + n % 5 * .14) + '"/>'
+      ).join('');
+    }
+  }
+  scene();
+  setSide(back);
+  if (opening) viewer.showModal();
+  else animate($('#medal-name'), [{opacity:0, transform:'translateY(8px)'},{opacity:1, transform:'none'}]);
+  coin.show(src(m), reverse(m, number), back, origin);
+  Array.from(strip.children).forEach((node, n) => node.setAttribute('aria-current', n === i));
+  centerInRail(strip.children[i], !opening);
 }
-function flip(direction = 1) { angle += 180 * direction; syncAngle() }
-function step(delta) { show(list[wrap(list.indexOf(item) + delta, list.length)], list) }
+
+function step(delta) { show(wrap(current + delta, count)) }
 $('#prev-medal').onclick = () => step(-1);
 $('#next-medal').onclick = () => step(1);
-$('#flip').onclick = () => flip();
+$('#flip').onclick = coin.flip;
 controls('#medal-viewer', step);
 viewer.addEventListener('keydown', e => {
-  if (e.code !== 'Space') return;
+  if (e.code !== 'Space' && e.key.toLowerCase() !== 'f') return;
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
   e.preventDefault();
-  if (!e.repeat) flip();
+  if (!e.repeat) coin.flip();
+});
+viewer.addEventListener('close', () => {
+  if (viewer.open) return;
+  coin.dispose();
+  updateLink(false);
+  center = current;
+  place();
+  // A deep link or a change of orientation can leave the shelf off screen.
+  if (entryWidth !== innerWidth) {
+    const compact = innerHeight <= 510;
+    $(compact ? '.showcase' : '#medals').scrollIntoView({
+      block: compact ? 'center' : 'start', behavior: 'instant'
+    });
+  }
+  if (shelf.contains(document.activeElement)) shelf.children[center].focus({ preventScroll:true });
 });
 
-let start, drag = 0, moved = false;
-rotor.onpointerdown = e => {
-  if (!e.isPrimary || e.button !== 0) return;
-  rotor.setPointerCapture(e.pointerId);
-  start = e.clientX;
-  moved = false;
-  drag = 0;
-};
-rotor.onpointermove = e => {
-  if (!rotor.hasPointerCapture(e.pointerId)) return;
-  drag = (e.clientX - start) / rotor.offsetWidth;
-  if (Math.abs(drag) < .03 && !moved) return;
-  moved = true;
-  rotor.classList.add('held');
-  rotor.style.setProperty('--angle', angle + Math.max(-1, Math.min(1, drag * 1.35)) * 180 + 'deg');
-};
-rotor.onpointerup = () => {
-  rotor.classList.remove('held');
-  if (Math.abs(drag) > .2) flip(Math.sign(drag));
-  else syncAngle();
-};
-rotor.onpointercancel = () => { rotor.classList.remove('held'); syncAngle() };
-rotor.onclick = e => { if (!moved || e.detail === 0) flip(); moved = false };
-
 export function renderMedals() {
-  shelf.replaceChildren(...showcase.map(m => medalButton(m, showcase)));
+  shelf.replaceChildren(...showcase.map((m, i) => medalButton(m, i)));
+  strip.replaceChildren();
   place();
-  const groups = {all:['All','全部'], ...series};
-  chooser.replaceChildren(...Object.entries(groups).map(([id, labels]) => {
-    const b = document.createElement('button');
-    b.textContent = t(...labels) + ' ' + (id === 'all' ? medals.length : medals.filter(m => m.track === id).length);
-    b.dataset.group = id;
-    b.onclick = () => { group = id; displayGrid() };
-    return b;
-  }));
-  if (!$('#cabinet').hidden) {
-    $('#browse-medals span').textContent = t('Close collection','收起勋章馆');
-    displayGrid();
-  }
+  if (!initial) return;
+  initial = false;
+  const params = new URLSearchParams(location.search);
+  const i = showcase.findIndex(m => m.id === params.get('medal'));
+  if (i !== -1) show(i, params.get('side') === 'back', true);
 }
